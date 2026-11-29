@@ -12,7 +12,7 @@ Developed a Python-based poker decision-support system using **Monte Carlo simul
 
 #### Future Development
 
-Expanding application into a real-time, AI-powered poker advisor by integrating computer vision for automatic card recognition from gameplay screenshots, machine learning for strategy optimization, and an in-game overlay for live decision support.
+Expanding the application into a real-time, AI-powered poker advisor by integrating computer vision for automatic card recognition from gameplay screenshots, machine learning for strategy optimization, and an in-game overlay for live decision support.
 
 ## Other Projects
 
