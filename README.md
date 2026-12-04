@@ -6,7 +6,7 @@
 
 Developed a Python-based poker decision-support system using **Monte Carlo simulation, probability, and expected-value analysis** to generate explainable strategy recommendations for *Red Dead Redemption 2*.
 
-- Implemented Monte Carlo simulations to estimate win  probability, hand equity, and outcomes against randomized opponents.
+- Implemented Monte Carlo simulations to estimate win probability, hand equity, and outcomes against randomized opponents.
 - Developed a five- to seven-card hand-evaluation algorithm with hand ranking, tie-breaking, and optimal combination selection.
 - Built a modular, object-oriented system integrating pot-odds calculations, stack-aware decision logic, input validation, and automated unit testing.
 
