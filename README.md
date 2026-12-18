@@ -1,48 +1,52 @@
-# Hi there 👋, I'm Addie!
+# Hi, I'm Addie 👋
 
-## Featured Project
+I'm a computer science student at the **University of Florida** (BS expected Fall 2028, MS expected Fall 2029). I build machine learning projects end to end: baselines first, honest evaluation, tests, and something you can actually try.
+
+**Seeking Summer 2027 ML/AI engineering internships** · [LinkedIn](https://www.linkedin.com/in/addison-gregory-)
+
+## Featured projects
+
+### [SMS Spam Filter](https://github.com/addiegregory/spam-filter) · [Try the live demo](https://spam-filter-kc3k5rgcdbxzpxgbs4p7gd.streamlit.app/)
+
+A text classifier that catches **94% of spam while flagging only 3 of 904 real messages** on a held-out test set.
+
+- Wrote Naive Bayes from scratch and matched scikit-learn's predictions on all 1,035 test messages, then compared it with logistic regression and a linear SVM.
+- Used error analysis to find where word features failed, then added character n-grams. Cross-validated recall at 98% precision rose from 0.898 to 0.956.
+- Tuned the decision threshold for the real cost of mistakes, then deployed a Streamlit app that shows which words drove each verdict.
+
+`Python` `scikit-learn` `pandas` `NLP` `Streamlit`
+
+<p align="center">
+  <a href="https://spam-filter-kc3k5rgcdbxzpxgbs4p7gd.streamlit.app/"><img src="https://raw.githubusercontent.com/addiegregory/spam-filter/main/reports/figures/app_screenshot.png" alt="The spam filter demo labeling a prize scam as spam and listing the words that pushed the score up" width="420"></a>
+</p>
 
 ### [RDR2 Poker Advisor](https://github.com/addiegregory/RDR2-Poker-Advisor)
 
-Developed a Python-based poker decision-support system using **Monte Carlo simulation, probability, and expected-value analysis** to generate explainable strategy recommendations for *Red Dead Redemption 2*.
+Poker decision support for *Red Dead Redemption 2*, combining a **Monte Carlo equity engine** with a **computer vision card reader that says "unknown" instead of guessing**.
 
-- Implemented Monte Carlo simulations to estimate win probability, hand equity, and outcomes against randomized opponents.
-- Developed a five- to seven-card hand-evaluation algorithm with hand ranking, tie-breaking, and optimal combination selection.
-- Built a modular, object-oriented system integrating pot-odds calculations, stack-aware decision logic, input validation, and automated unit testing.
+- Simulates thousands of hands against 1 to 5 opponents, then weighs your equity against the pot odds to recommend an action and explain it.
+- Reads community cards from screenshots by matching rank and suit symbols. It made 0 confident errors in 14,400 synthetic damaged-card trials.
+- Ships as an installable Python package with 128 tests. CI re-scores the card reader on every push and fails on any confident misread.
 
-#### Future Development
-
-Expanding the application into a real-time, AI-powered poker advisor by integrating computer vision for automatic card recognition from gameplay screenshots, machine learning for strategy optimization, and an in-game overlay for live decision support.
-
-## Other Projects
-
-### Minesweeper
-
-Developed a graphical Minesweeper application in **C++17 and SFML 3**, implementing randomized board generation, interactive gameplay, real-time timers, and persistent leaderboard tracking.
-
-- Designed a modular, object-oriented architecture with separate `Board`, `Tile`, and `Leaderboard` components to manage game logic and state.
-- Implemented an iterative flood-fill algorithm for revealing connected tiles and used `std::mt19937` with `std::shuffle` for randomized mine placement.
-- Built an event-driven graphical interface using SFML for mouse input, sprite rendering, and pause/resume functionality.
-- Implemented file I/O, score sorting, and ranking algorithms to maintain a persistent top-five leaderboard.
+`Python` `OpenCV` `NumPy` `pytest` `GitHub Actions`
 
 <p align="center">
-  <img src="images/minesweeper-gameplay.png" alt="Minesweeper Gameplay" width="500">
+  <img src="https://raw.githubusercontent.com/addiegregory/RDR2-Poker-Advisor/main/docs/images/card-reader.png" alt="The card reader cropping a screenshot, isolating each rank and suit, and reading four cards plus one face-down card" width="420">
 </p>
 
-*Source code is private due to course repository restrictions.*
+**Next up:** teaching the card reader the remaining ranks and suits, testing it on held-out gameplay, and connecting it to the advisor in a desktop panel.
 
-### TGA Image Processor
+## More projects
 
-A C++ command-line application that reads and writes binary TGA images. It supports image blending, color-channel adjustments, and 180° rotation, and allows users to chain multiple operations in a single command.
+- **Minesweeper** (C++17, SFML 3): a desktop game with an iterative flood-fill reveal, timer, and saved leaderboard. [Screenshot](images/minesweeper-gameplay.png)
+- **TGA Image Processor** (C++17): a command-line tool that reads and writes binary images and chains blending, color-channel, and rotation operations.
+- **Sudoku** (Python, Pygame): a game with three difficulty levels, built in a four-person team.
+- **[Earth in Space](https://github.com/addiegregory/EarthInSpace)** (C++17, SFML 3): a scene drawn entirely in code from geometric shapes.
 
-*Source code is private due to course repository restrictions.*
+*Minesweeper, TGA Image Processor, and Sudoku were course projects, so their source is private. I'm happy to talk through how they work.*
 
-### Sudoku Game
+## Tools
 
-An interactive Pygame application developed collaboratively by a four-person team using Python. It generates random puzzles with three difficulty levels and includes keyboard navigation, number sketching, reset controls, and automatic solution validation.
-
-*Source code is private due to course repository restrictions.*
-
-### More Projects
-
-View my complete [Python Projects](https://github.com/stars/addiegregory/lists/python-projects) and [C++ Projects](https://github.com/stars/addiegregory/lists/c-projects) lists.
+- **Machine learning:** scikit-learn, pandas, NumPy, OpenCV, Streamlit
+- **Languages:** Python, C++
+- **Engineering:** Git, GitHub Actions, pytest, CMake
