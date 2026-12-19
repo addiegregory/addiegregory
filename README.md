@@ -2,19 +2,20 @@
 
 I'm a computer science student at the **University of Florida** (BS expected Fall 2028, MS expected Fall 2029). I build machine learning projects end to end: baselines first, honest evaluation, tests, and something you can actually try.
 
-**Seeking Summer 2027 ML/AI engineering internships** · [LinkedIn](https://www.linkedin.com/in/addison-gregory-)
+**Seeking Summer 2027 ML/AI engineering internships** - [LinkedIn](https://www.linkedin.com/in/addison-gregory-)
 
 ## Featured projects
 
-### [SMS Spam Filter](https://github.com/addiegregory/spam-filter) · [Try the live demo](https://spam-filter-kc3k5rgcdbxzpxgbs4p7gd.streamlit.app/)
+### [SMS Spam Filter](https://github.com/addiegregory/spam-filter) - [Try the live demo](https://spam-filter-kc3k5rgcdbxzpxgbs4p7gd.streamlit.app/)
 
-A text classifier that catches **94% of spam while flagging only 3 of 904 real messages** on a held-out test set.
+A text classifier that catches **95% of spam while flagging only 4 of 904 real messages**, on a test set split so that no message has a near-copy in training.
 
-- Wrote Naive Bayes from scratch and matched scikit-learn's predictions on all 1,035 test messages, then compared it with logistic regression and a linear SVM.
-- Used error analysis to find where word features failed, then added character n-grams. Cross-validated recall at 98% precision rose from 0.898 to 0.956.
-- Tuned the decision threshold for the real cost of mistakes, then deployed a Streamlit app that shows which words drove each verdict.
+- Found two data leaks that inflated every score: a placeholder that appeared only in real messages, and spam templates copied across the train/test split. Fixed both and measured the effect.
+- Used error analysis to add character n-grams, raising cross-validated recall at 98% precision from 0.898 to 0.956. Wrote Naive Bayes from scratch and matched scikit-learn on all 1,035 test messages.
+- Tested a sentence-embedding blend and fine-tuned DistilBERT against a bar set before running. Neither justified 100 to 300 times the model size, so the 0.9 MB linear model ships.
+- Serves predictions through a Streamlit app that explains each verdict, a FastAPI service in Docker, and a CLI, backed by a model card, behavioral tests, and CI.
 
-`Python` `scikit-learn` `pandas` `NLP` `Streamlit`
+`Python` `scikit-learn` `NLP` `Hugging Face` `FastAPI` `Docker` `Streamlit` `GitHub Actions`
 
 <p align="center">
   <a href="https://spam-filter-kc3k5rgcdbxzpxgbs4p7gd.streamlit.app/"><img src="https://raw.githubusercontent.com/addiegregory/spam-filter/main/reports/figures/app_screenshot.png" alt="The spam filter demo labeling a prize scam as spam and listing the words that pushed the score up" width="420"></a>
@@ -47,6 +48,6 @@ Poker decision support for *Red Dead Redemption 2*, combining a **Monte Carlo eq
 
 ## Tools
 
-- **Machine learning:** scikit-learn, pandas, NumPy, OpenCV, Streamlit
+- **Machine learning:** scikit-learn, pandas, NumPy, PyTorch, Hugging Face Transformers, OpenCV, Streamlit
 - **Languages:** Python, C++
-- **Engineering:** Git, GitHub Actions, pytest, CMake
+- **Engineering:** Git, GitHub Actions, pytest, FastAPI, Docker, CMake
