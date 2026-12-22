@@ -21,7 +21,7 @@ A text classifier that catches **95% of spam while flagging only 4 of 904 real m
   <a href="https://spam-filter-kc3k5rgcdbxzpxgbs4p7gd.streamlit.app/"><img src="https://raw.githubusercontent.com/addiegregory/spam-filter/main/reports/figures/app_screenshot.png" alt="The spam filter demo labeling a prize scam as spam and listing the words that pushed the score up" width="420"></a>
 </p>
 
-### [RDR2 Poker Advisor](https://github.com/addiegregory/RDR2-Poker-Advisor)
+### [Poker Vision & Decision Engine](https://github.com/addiegregory/RDR2-Poker-Advisor)
 
 Poker decision support for *Red Dead Redemption 2*, combining a **Monte Carlo equity engine** with a **computer vision card reader that says "unknown" instead of guessing**.
 
