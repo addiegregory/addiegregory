@@ -1,10 +1,27 @@
 # Hi, I'm Addie 👋
 
-I'm a computer science student at the **University of Florida** (BS expected Fall 2028, MS expected Fall 2029). I build machine learning projects end to end: baselines first, honest evaluation, tests, and something you can actually try.
+I'm a computer science student at the **University of Florida** (B.S. expected Fall 2028, planned combined B.S./M.S.). I build machine learning projects end to end: baselines first, honest evaluation, tests, and something you can actually try.
 
-**Seeking Summer 2027 ML/AI engineering internships** - [LinkedIn](https://www.linkedin.com/in/addison-gregory-)
+[Portfolio](https://addiegregory.github.io) · [LinkedIn](https://www.linkedin.com/in/addison-gregory-)
 
 ## Featured projects
+
+### [Poker Vision & Decision Engine](https://github.com/addiegregory/vision-decision-engine)
+
+Poker decision support for *Red Dead Redemption 2*: a **CNN card reader trained only on synthetic cards** that abstains on low-confidence predictions, and a **Monte Carlo equity engine** that recommends an action.
+
+- Trained a PyTorch CNN on 420,000 synthetic cards drawn from 76 typefaces, with no real cards. It read all 7 real game cards available, and 100% of 2,000 mildly damaged copies of them vs. 84% for an OpenCV template baseline.
+- Calibrated it with temperature scaling, a risk-controlled abstention threshold and conformal shortlists. On unseen typefaces it answers 94.3% of cards with 0.26% wrong.
+- Vectorized the Monte Carlo engine in NumPy for about 380× faster simulation, and distilled it into a neural equity model within 0.66 points that answers in under 0.1 ms.
+- Exports to ONNX with an INT8 version (4× smaller, 2× faster). 166 tests run in Windows CI, which re-scores the reader on every push and fails on any confident misread.
+
+`Python` `PyTorch` `OpenCV` `ONNX Runtime` `NumPy` `pytest` `GitHub Actions`
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/addiegregory/vision-decision-engine/main/docs/images/synthetic-to-real.png" alt="Top row: seven synthetic training cards. Bottom row: seven real game cards, each read correctly by the network with at least 98 percent confidence." width="560">
+</p>
+
+**Next up:** a hotkey desktop panel that connects the card reader to the advisor.
 
 ### [SMS Spam Filter](https://github.com/addiegregory/spam-filter) - [Try the live demo](https://spam-filter-kc3k5rgcdbxzpxgbs4p7gd.streamlit.app/)
 
@@ -21,22 +38,6 @@ A text classifier that catches **95% of spam while flagging only 4 of 904 real m
   <a href="https://spam-filter-kc3k5rgcdbxzpxgbs4p7gd.streamlit.app/"><img src="https://raw.githubusercontent.com/addiegregory/spam-filter/main/reports/figures/app_screenshot.png" alt="The spam filter demo labeling a prize scam as spam and listing the words that pushed the score up" width="420"></a>
 </p>
 
-### [Poker Vision & Decision Engine](https://github.com/addiegregory/RDR2-Poker-Advisor)
-
-Poker decision support for *Red Dead Redemption 2*, combining a **Monte Carlo equity engine** with a **computer vision card reader that says "unknown" instead of guessing**.
-
-- Simulates thousands of hands against 1 to 5 opponents, then weighs your equity against the pot odds to recommend an action and explain it.
-- Reads community cards from screenshots by matching rank and suit symbols. It made 0 confident errors in 14,400 synthetic damaged-card trials.
-- Ships as an installable Python package with 128 tests. CI re-scores the card reader on every push and fails on any confident misread.
-
-`Python` `OpenCV` `NumPy` `pytest` `GitHub Actions`
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/addiegregory/RDR2-Poker-Advisor/main/docs/images/card-reader.png" alt="The card reader cropping a screenshot, isolating each rank and suit, and reading four cards plus one face-down card" width="420">
-</p>
-
-**Next up:** teaching the card reader the remaining ranks and suits, testing it on held-out gameplay, and connecting it to the advisor in a desktop panel.
-
 ## More projects
 
 - **Minesweeper** (C++17, SFML 3): a desktop game with an iterative flood-fill reveal, timer, and saved leaderboard. [Screenshot](images/minesweeper-gameplay.png)
@@ -48,6 +49,6 @@ Poker decision support for *Red Dead Redemption 2*, combining a **Monte Carlo eq
 
 ## Tools
 
-- **Machine learning:** scikit-learn, pandas, NumPy, PyTorch, Hugging Face Transformers, OpenCV, Streamlit
+- **Machine learning:** PyTorch, scikit-learn, Hugging Face Transformers, OpenCV, ONNX Runtime, pandas, NumPy
 - **Languages:** Python, C++
-- **Engineering:** Git, GitHub Actions, pytest, FastAPI, Docker, CMake
+- **Engineering:** Git, GitHub Actions, pytest, FastAPI, Docker, Streamlit, DVC, CMake
