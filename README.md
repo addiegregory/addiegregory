@@ -40,6 +40,7 @@ A text classifier that catches **95% of spam while flagging only 4 of 904 real m
 
 ## More projects
 
+- **Handwritten Letter Recognition** (Python): a neural network trained on 60,000 EMNIST images that reaches 87.8% accuracy across 26 letters.
 - **Minesweeper** (C++17, SFML 3): a desktop game with an iterative flood-fill reveal, timer, and saved leaderboard. [Screenshot](images/minesweeper-gameplay.png)
 - **TGA Image Processor** (C++17): a command-line tool that reads and writes binary images and chains blending, color-channel, and rotation operations.
 - **Sudoku** (Python, Pygame): a game with three difficulty levels, built in a four-person team.
