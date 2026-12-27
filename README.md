@@ -50,6 +50,6 @@ A text classifier that catches **95% of spam while flagging only 4 of 904 real m
 
 ## Tools
 
-- **Machine learning:** PyTorch, scikit-learn, Hugging Face Transformers, OpenCV, ONNX Runtime, pandas, NumPy
+- **Machine learning:** PyTorch, TensorFlow/Keras, scikit-learn, Hugging Face Transformers, OpenCV, ONNX Runtime, pandas, NumPy
 - **Languages:** Python, C++
-- **Engineering:** Git, GitHub Actions, pytest, FastAPI, Docker, Streamlit, DVC, CMake
+- **Engineering:** Docker, FastAPI, Git, GitHub Actions, pytest, DVC, Streamlit, CMake
